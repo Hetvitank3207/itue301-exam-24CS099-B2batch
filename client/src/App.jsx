@@ -42,7 +42,7 @@ function App() {
                     <Suspense
                       fallback={
                         <div className="loading-state" role="status">
-                          Loading agent tools…
+                          Loading agent tools...
                         </div>
                       }
                     >

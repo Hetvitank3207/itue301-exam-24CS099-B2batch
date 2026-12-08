@@ -2,18 +2,9 @@ const parcelEvents = require('../events/parcelEvents');
 const Customer = require('../models/Customer');
 const Hub = require('../models/Hub');
 const Parcel = require('../models/Parcel');
+const { calculateCharge, generateTrackingId } = require('../utils/parcelUtils');
 
 const FLOW = ['booked', 'in-transit', 'out-for-delivery', 'delivered'];
-
-function calculateCharge(weightKg, serviceType) {
-  const base = 50 + 20 * weightKg;
-  const multiplier = serviceType === 'express' ? 1.5 : 1;
-  return Math.round(base * multiplier);
-}
-
-function generateTrackingId() {
-  return `SP${Date.now()}${Math.floor(100 + Math.random() * 900)}`;
-}
 
 async function findParcelByIdentifier(id) {
   if (/^SP\d+$/i.test(id)) {

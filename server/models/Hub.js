@@ -22,7 +22,7 @@ const hubSchema = new mongoose.Schema(
       default: true,
     },
   },
-  { timestamps: true }
+  { timestamps: true, collection: 'Hub' }
 );
 
 module.exports = mongoose.model('Hub', hubSchema);

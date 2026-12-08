@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import apiClient, { authHeaders } from '../api/client';
+import apiClient, { authHeaders } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
 const STATUS_FLOW = ['booked', 'in-transit', 'out-for-delivery', 'delivered'];

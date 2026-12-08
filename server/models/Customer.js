@@ -35,7 +35,7 @@ const customerSchema = new mongoose.Schema(
       default: 'customer',
     },
   },
-  { timestamps: true }
+  { timestamps: true, collection: 'Customer' }
 );
 
 module.exports = mongoose.model('Customer', customerSchema);
