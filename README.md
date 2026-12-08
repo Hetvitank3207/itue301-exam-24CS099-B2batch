@@ -8,10 +8,10 @@ Full-stack courier booking, tracking, and agent operations platform built with *
 project/
 ├── client/                 # React + Vite frontend
 │   ├── src/
-│   │   ├── api/            # Axios client configured with VITE_API_URL
 │   │   ├── components/     # NavBar, ParcelCard, ProtectedRoute
 │   │   ├── context/        # AuthContext (customer, token, role)
-│   │   └── pages/          # LoginPage, BookParcelPage, MyParcelsPage, AgentPanel
+│   │   ├── pages/          # LoginPage, BookParcelPage, MyParcelsPage, AgentPanel
+│   │   └── services/       # Axios API client configured with VITE_API_URL
 │   └── .env.example
 ├── server/                 # Node.js + Express REST API
 │   ├── config/             # MongoDB connection
@@ -19,8 +19,9 @@ project/
 │   ├── events/             # Custom EventEmitter (parcelEvents.js)
 │   ├── listeners/          # Async SMS notification listener
 │   ├── middleware/         # requestLogger, authGuard, authorize, validateParcel, error handlers
-│   ├── models/             # Customer, Hub, Parcel Mongoose schemas
+│   ├── models/             # Mongoose schemas using collections Customer, Hub, Parcel
 │   ├── routes/             # /api/v1/auth, /api/v1/hubs, /api/v1/parcels
+│   ├── utils/              # Charge calculation and tracking ID helpers
 │   ├── seed.js             # Seeds hubs and demo accounts
 │   └── .env.example
 ├── .env.example
