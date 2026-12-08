@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import apiClient from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
@@ -12,9 +13,10 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [phone, setPhone] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -28,16 +30,27 @@ export default function LoginPage() {
       return;
     }
 
-    const demoUser = {
-      id: 'demo-user-id',
-      name: mode === 'register' ? name.trim() : email.split('@')[0],
-      email: email.trim().toLowerCase(),
-      phone: phone.trim(),
-      role: 'customer',
-    };
+    setSubmitting(true);
+    try {
+      const endpoint = mode === 'login' ? '/auth/login' : '/auth/register';
+      const payload =
+        mode === 'login'
+          ? { email: email.trim(), password }
+          : { name: name.trim(), email: email.trim(), password, phone: phone.trim() };
 
-    login(demoUser, 'demo-jwt-token');
-    navigate('/my-parcels');
+      const response = await apiClient.post(endpoint, payload);
+      const { token: jwtToken, customer: customerData } = response.data;
+
+      login(customerData, jwtToken);
+      navigate(customerData?.role === 'agent' ? '/agent' : '/my-parcels');
+    } catch (err) {
+      const message =
+        err.response?.data?.message ||
+        'Authentication failed. Please check your credentials and try again.';
+      setError(message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (token) {
@@ -118,7 +131,7 @@ export default function LoginPage() {
               className="form-input"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              autocomplete="name"
+              autoComplete="name"
               required
             />
           </div>
@@ -133,7 +146,7 @@ export default function LoginPage() {
             className="form-input"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            autocomplete="email"
+            autoComplete="email"
             autoCapitalize="none"
             spellCheck={false}
             required
@@ -150,7 +163,7 @@ export default function LoginPage() {
               className="form-input"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              autocomplete="tel"
+              autoComplete="tel"
               inputMode="tel"
             />
           </div>
@@ -169,7 +182,7 @@ export default function LoginPage() {
               className="form-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              autocomplete={mode === 'login' ? 'current-password' : 'new-password'}
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
               aria-describedby="auth-pwd-hint"
               minLength={6}
               required
@@ -186,8 +199,12 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <button type="submit" className="btn btn-primary full-width">
-          {mode === 'login' ? 'Sign In' : 'Create Account'}
+        <button type="submit" className="btn btn-primary full-width" disabled={submitting}>
+          {submitting
+            ? 'Please wait…'
+            : mode === 'login'
+              ? 'Sign In'
+              : 'Create Account'}
         </button>
       </form>
     </section>
