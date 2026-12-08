@@ -5,6 +5,8 @@ const connectDB = require('./config/db');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const requestLogger = require('./middleware/requestLogger');
 const authRoutes = require('./routes/authRoutes');
+const hubRoutes = require('./routes/hubRoutes');
+const parcelRoutes = require('./routes/parcelRoutes');
 
 const app = express();
 
@@ -23,6 +25,8 @@ app.get('/api/v1/health', (req, res) => {
 });
 
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/hubs', hubRoutes);
+app.use('/api/v1/parcels', parcelRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
